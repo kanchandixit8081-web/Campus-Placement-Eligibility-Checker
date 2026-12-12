@@ -1,1 +1,303 @@
-https://github.com/kanchandixit8081-web/Campus-Placement-Eligibility-Checker/projectshttps://github.com/kanchandixit8081-web/Campus-Placement-Eligibility-Checker/tree/main
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Placement Eligibility Checker</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--line:#e5e9f0;--bg:#f5f7fb;--blue:#315efb;--green:#137a45;--red:#b42318}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:1000px;margin:36px auto;padding:0 18px}
+header{margin-bottom:22px}
+h1{font-size:clamp(25px,4vw,34px);margin:0 0 6px}
+.sub{color:var(--muted);margin:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 20px rgba(16,24,40,.04);margin-bottom:20px}
+h2{font-size:20px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:block;font-weight:650;font-size:14px;margin-bottom:6px}
+input,select{width:100%;padding:12px 13px;border:1px solid #cfd5df;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:3px solid rgba(49,94,251,.14);border-color:var(--blue)}
+.hint{font-size:12px;color:var(--muted);margin-top:5px}
+.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{border:0;border-radius:9px;padding:12px 20px;font-weight:700;font-size:14px;cursor:pointer}
+.primary{background:var(--blue);color:#fff}
+.secondary{background:#eef1f6;color:#273247}
+button:hover{filter:brightness(.97)}
+#error{display:none;background:#fff1f0;border:1px solid #fecdca;color:var(--red);padding:12px 14px;border-radius:9px;margin-top:14px}
+.summary{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-bottom:16px}
+.metric{background:#f4f6ff;border-radius:12px;padding:15px 18px;margin-bottom:16px}
+.metric .number{font-size:30px;font-weight:800;color:var(--blue)}
+.metric small{color:var(--muted)}
+.count{font-weight:750;margin:12px 0}
+.readiness{border:1px solid #dbe4ff;background:#f7f8ff;border-radius:12px;padding:16px;margin:14px 0 18px}
+.readiness h3{margin:0 0 8px;font-size:17px}
+.readiness .readiness-status{font-weight:800;color:var(--blue);font-size:18px;margin:0 0 6px}
+.readiness p{margin:4px 0;color:#475467;font-size:14px}
+.readiness .readiness-stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.readiness .readiness-stats strong{color:var(--ink)}
+.company{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
+.company-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.company h3{font-size:17px;margin:0}
+.status{font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;white-space:nowrap}
+.yes{background:#e8f7ee;color:var(--green)}
+.no{background:#fff0ef;color:var(--red)}
+.company ul{margin:10px 0 0;padding-left:20px;color:#475467;font-size:14px}
+.company li{margin:4px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 30px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:17px}.wrap{margin:22px auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Campus Placement Eligibility Checker</h1>
+  <p class="sub">Enter your academic details to check eligibility for all six companies.</p>
+</header>
+
+<section class="panel">
+  <h2>Student Details</h2>
+  <form id="eligibilityForm" novalidate>
+    <div class="grid">
+      <div>
+        <label for="branch">Branch</label>
+        <select id="branch" required>
+          <option value="">Select your branch</option>
+          <option>CSE</option><option>IT</option><option>ECE</option><option>EE</option><option>Mech</option><option>Civil</option>
+        </select>
+      </div>
+      <div>
+        <label for="cgpa">CGPA</label>
+        <input id="cgpa" type="text" inputmode="decimal" placeholder="e.g. 8.1" autocomplete="off" required>
+        <div class="hint">Enter your CGPA exactly as shown on your marksheet.</div>
+      </div>
+      <div>
+        <label for="active">Active Backlogs</label>
+        <input id="active" type="number" min="0" step="1" placeholder="e.g. 0" required>
+      </div>
+      <div>
+        <label for="ever">Backlogs Ever</label>
+        <input id="ever" type="number" min="0" step="1" placeholder="e.g. 1" required>
+        <div class="hint">Count all backlogs, including active and cleared ones.</div>
+      </div>
+      <div>
+        <label for="tenth">10th Percentage</label>
+        <input id="tenth" type="number" min="0" max="100" step="any" placeholder="e.g. 85" required>
+      </div>
+      <div>
+        <label for="twelfth">12th Percentage</label>
+        <input id="twelfth" type="number" min="0" max="100" step="any" placeholder="e.g. 78" required>
+      </div>
+    </div>
+    <div id="error" role="alert"></div>
+    <div class="actions">
+      <button class="primary" type="submit">Check Eligibility</button>
+      <button class="secondary" type="reset">Reset</button>
+    </div>
+  </form>
+</section>
+
+<section class="panel" id="results" hidden aria-live="polite">
+  <h2>Eligibility Results</h2>
+  <div class="summary" id="studentSummary"></div>
+  <div class="metric">
+    <div class="number" id="calculatedPercentage">—</div>
+    <small>Calculated Percentage = (CGPA − 0.75) × 10</small>
+  </div>
+  <div class="count" id="eligibleCount"></div>
+  <section class="readiness" id="placementReadiness" aria-live="polite">
+    <h3>Placement Readiness Summary</h3>
+    <div class="readiness-status" id="readinessStatus"></div>
+    <p id="readinessMessage"></p>
+    <div class="readiness-stats"><span>Eligible: <strong id="readinessEligible">0</strong></span><span>Not eligible: <strong id="readinessNotEligible">0</strong></span></div>
+    <p><small>This summary is based only on the six companies listed here. Meeting eligibility criteria does not guarantee selection.</small></p>
+  </section>
+  <div id="companyResults"></div>
+</section>
+<footer>Campus Placement Cell • All eligibility cut-offs are inclusive • CGPA percentage = (CGPA − 0.75) × 10</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  const form = document.getElementById("eligibilityForm");
+  const errorBox = document.getElementById("error");
+  const results = document.getElementById("results");
+
+  const companies = [
+    {
+      name: "Arvind Infotech",
+      check: s => [
+        [s.cgpa >= 6.0, `CGPA is ${s.cgpaRaw} (minimum required: 6.0).`],
+        [true, `Branch ${s.branch} is eligible (open to all branches).`],
+        [s.active <= 1, `Active backlogs: ${s.active} (maximum allowed: 1).`],
+        [s.tenth >= 60, `10th percentage is ${s.tenth}% (minimum required: 60%).`],
+        [s.twelfth >= 60, `12th percentage is ${s.twelfth}% (minimum required: 60%).`]
+      ]
+    },
+    {
+      name: "Nimbus Analytics",
+      check: s => [
+        [s.cgpa >= 7.5, `CGPA is ${s.cgpaRaw} (minimum required: 7.5).`],
+        [["CSE","IT","ECE"].includes(s.branch), `Branch ${s.branch} ${["CSE","IT","ECE"].includes(s.branch) ? "is eligible" : "is not eligible"} (requires CSE, IT, or ECE).`],
+        [s.active === 0, `Active backlogs: ${s.active} (no active backlogs allowed).`],
+        [s.tenth >= 70, `10th percentage is ${s.tenth}% (minimum required: 70%).`],
+        [s.twelfth >= 70, `12th percentage is ${s.twelfth}% (minimum required: 70%).`]
+      ]
+    },
+    {
+      name: "Deccan Motors",
+      check: s => [
+        [s.cgpa >= 6.5, `CGPA is ${s.cgpaRaw} (minimum required: 6.5).`],
+        [["Mech","EE"].includes(s.branch), `Branch ${s.branch} ${["Mech","EE"].includes(s.branch) ? "is eligible" : "is not eligible"} (requires Mech or EE).`],
+        [s.ever === 0, `Backlogs ever: ${s.ever} (no backlogs ever allowed).`],
+        [s.twelfth >= 60, `12th percentage is ${s.twelfth}% (minimum required: 60%).`]
+      ]
+    },
+    {
+      name: "Konkan Power",
+      check: s => [
+        [s.percentage >= 65, `Calculated percentage is ${format(s.percentage)}% (minimum required: 65%).`],
+        [["EE","ECE","Mech"].includes(s.branch), `Branch ${s.branch} ${["EE","ECE","Mech"].includes(s.branch) ? "is eligible" : "is not eligible"} (requires EE, ECE, or Mech).`],
+        [s.active === 0, `Active backlogs: ${s.active} (no active backlogs allowed).`]
+      ]
+    },
+    {
+      name: "Sahyadri Bank",
+      check: s => [
+        [s.cgpa >= 6.0, `CGPA is ${s.cgpaRaw} (minimum required: 6.0).`],
+        [true, `Branch ${s.branch} is eligible (open to all branches).`],
+        [s.active === 0, `Active backlogs: ${s.active} (no active backlogs allowed).`],
+        [s.ever <= 2, `Backlogs ever: ${s.ever} (maximum allowed: 2).`],
+        [s.tenth >= 60, `10th percentage is ${s.tenth}% (minimum required: 60%).`],
+        [s.twelfth >= 60, `12th percentage is ${s.twelfth}% (minimum required: 60%).`]
+      ]
+    },
+    {
+      name: "BuildRight Infra",
+      check: s => [
+        [s.cgpa >= 5.5, `CGPA is ${s.cgpaRaw} (minimum required: 5.5).`],
+        [["Civil","Mech"].includes(s.branch), `Branch ${s.branch} ${["Civil","Mech"].includes(s.branch) ? "is eligible" : "is not eligible"} (requires Civil or Mech).`],
+        [s.active <= 2, `Active backlogs: ${s.active} (maximum allowed: 2).`]
+      ]
+    }
+  ];
+
+  function format(value) {
+    return Number(value.toFixed(10)).toString();
+  }
+
+  function readStudent() {
+    const branch = document.getElementById("branch").value;
+    const cgpaRaw = document.getElementById("cgpa").value.trim();
+    const activeRaw = document.getElementById("active").value.trim();
+    const everRaw = document.getElementById("ever").value.trim();
+    const tenthRaw = document.getElementById("tenth").value.trim();
+    const twelfthRaw = document.getElementById("twelfth").value.trim();
+
+    if (!branch || !cgpaRaw || !activeRaw || !everRaw || !tenthRaw || !twelfthRaw) {
+      throw new Error("Please fill in all six fields.");
+    }
+    if (!/^(?:\d+\.?\d*|\.\d+)$/.test(cgpaRaw)) {
+      throw new Error("Please enter CGPA as a valid number, for example 8.1.");
+    }
+
+    const cgpa = Number(cgpaRaw);
+    const active = Number(activeRaw);
+    const ever = Number(everRaw);
+    const tenth = Number(tenthRaw);
+    const twelfth = Number(twelfthRaw);
+
+    if (!Number.isFinite(cgpa) || cgpa < 0 || cgpa > 10) throw new Error("CGPA must be between 0 and 10.");
+    if (![active, ever].every(n => Number.isInteger(n) && n >= 0)) throw new Error("Backlogs must be whole numbers (0 or more).");
+    if (ever < active) throw new Error("Backlogs ever cannot be less than active backlogs.");
+    if (![tenth, twelfth].every(n => Number.isFinite(n) && n >= 0 && n <= 100)) throw new Error("10th and 12th percentages must be between 0 and 100.");
+
+    return { branch, cgpaRaw, cgpa, active, ever, tenth, twelfth, percentage: (cgpa - 0.75) * 10 };
+  }
+
+  function render(s) {
+    document.getElementById("studentSummary").textContent =
+      `Branch: ${s.branch} • CGPA: ${s.cgpaRaw} • Active Backlogs: ${s.active} • Backlogs Ever: ${s.ever} • 10th: ${format(s.tenth)}% • 12th: ${format(s.twelfth)}%`;
+    document.getElementById("calculatedPercentage").textContent = `${format(s.percentage)}%`;
+
+    let eligible = 0;
+    const host = document.getElementById("companyResults");
+    host.replaceChildren();
+
+    companies.forEach(company => {
+      const checks = company.check(s);
+      const passed = checks.every(item => item[0]);
+      if (passed) eligible++;
+
+      const card = document.createElement("article");
+      card.className = "company";
+
+      const top = document.createElement("div");
+      top.className = "company-top";
+      const heading = document.createElement("h3");
+      heading.textContent = company.name;
+      const badge = document.createElement("span");
+      badge.className = `status ${passed ? "yes" : "no"}`;
+      badge.textContent = passed ? "Eligible" : "Not Eligible";
+      top.append(heading, badge);
+      card.append(top);
+
+      const intro = document.createElement("strong");
+      intro.textContent = passed ? "Why you qualify:" : "Failed eligibility conditions:";
+      card.append(intro);
+
+      const list = document.createElement("ul");
+      checks.filter(item => passed ? item[0] : !item[0]).forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item[1];
+        list.append(li);
+      });
+      card.append(list);
+      host.append(card);
+    });
+
+    const notEligible = companies.length - eligible;
+    document.getElementById("eligibleCount").textContent = `Eligible Companies: ${eligible} / ${companies.length}`;
+    document.getElementById("readinessEligible").textContent = `${eligible} / ${companies.length}`;
+    document.getElementById("readinessNotEligible").textContent = `${notEligible} / ${companies.length}`;
+
+    let readinessLabel;
+    let readinessMessage;
+    if (eligible >= 4) {
+      readinessLabel = "Strong eligibility match";
+      readinessMessage = `Your current profile meets the listed criteria for ${eligible} companies. Keep your academic records ready and prepare for each company's selection process.`;
+    } else if (eligible >= 2) {
+      readinessLabel = "Moderate eligibility match";
+      readinessMessage = `Your current profile meets the listed criteria for ${eligible} companies. Review the failed conditions below to identify where your profile does not match other companies.`;
+    } else {
+      readinessLabel = "More preparation needed";
+      readinessMessage = `Your current profile meets the listed criteria for ${eligible} company. Review the failed conditions below and focus on the requirements relevant to your target companies.`;
+    }
+    document.getElementById("readinessStatus").textContent = readinessLabel;
+    document.getElementById("readinessMessage").textContent = readinessMessage;
+    results.hidden = false;
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    errorBox.style.display = "none";
+    try {
+      const student = readStudent();
+      render(student);
+    } catch (error) {
+      errorBox.textContent = error.message || "Please check the entered details.";
+      errorBox.style.display = "block";
+      results.hidden = true;
+    }
+  });
+
+  form.addEventListener("reset", function () {
+    errorBox.style.display = "none";
+    results.hidden = true;
+    document.getElementById("companyResults").replaceChildren();
+  });
+})();
+</script>
+</body>
+</html>
